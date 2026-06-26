@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Architect",
+  "name": "Hammer Arquitetura",
+  "description": "Arquitetura em Torres, RS com atendimento personalizado e especializado.",
+  "url": "https://hammerarquitetura.com.br",
+  "telephone": "+5551991847263",
+  "email": "contato@hammerarquitetura.com.br",
+  "foundingDate": "2015",
+  "priceRange": "$$",
+  "areaServed": "Torres, RS",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Av. José Bonifácio, 320 - Centro",
+    "addressLocality": "Torres",
+    "addressCountry": "BR"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+      "opens": "08:00",
+      "closes": "18:00"
+    }
+  ],
+  "sameAs": ["https://instagram.com/hammerarquitetura"]
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Hammer Arquitetura — Arquitetura em Torres, RS</title>
+    <meta name="description" content="Hammer Arquitetura: escritório de arquitetura em Torres, RS com projetos residenciais, comerciais e interiores. Atendimento personalizado com tecnologia BIM. Entre em contato e saiba mais." />
+    <link rel="canonical" href="https://hammerarquitetura.com.br/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hammer Arquitetura" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://hammerarquitetura.com.br/" />
+    <meta property="og:title" content="Hammer Arquitetura — Arquitetura em Torres, RS" />
+    <meta property="og:description" content="Arquitetura em Torres, RS com atendimento personalizado. Conheça nossos serviços." />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=80" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hammer Arquitetura — Arquitetura em Torres, RS" />
+    <meta name="twitter:description" content="Arquitetura em Torres, RS com atendimento personalizado." />
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=80" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preload" as="image" href="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=80" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;600&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+    </noscript>
+
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+  </head>
+  <body class="bg-white text-gray-800 font-sans">
+    <Navbar />
+    <slot />
+    <script>
+      import AOS from 'aos';
+      import 'aos/dist/aos.css';
+      AOS.init({ duration: 700, once: true, offset: 80 });
+    </script>
+  </body>
+</html>

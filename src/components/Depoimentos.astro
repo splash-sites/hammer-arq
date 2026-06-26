@@ -1,0 +1,151 @@
+---
+const depoimentos = [
+  {
+    nome: 'Maria Fernanda Costa',
+    cargo: 'Proprietária residencial',
+    texto: 'A Hammer transformou completamente a nossa casa em Torres. O projeto foi entregue dentro do prazo e exatamente como imaginávamos. Superou todas as nossas expectativas!',
+    inicial: 'M',
+  },
+  {
+    nome: 'Carlos Alberto Souza',
+    cargo: 'Empresário',
+    texto: 'Contratamos a Hammer para o projeto da nossa nova sede comercial. O resultado foi incrível: um espaço moderno, funcional e que representa muito bem a nossa marca.',
+    inicial: 'C',
+  },
+  {
+    nome: 'Ana Paula Rodrigues',
+    cargo: 'Arquiteta colaboradora',
+    texto: 'Profissionalismo e criatividade em cada detalhe. A equipe da Hammer tem um olhar único para arquitetura de interiores. Recomendo sem hesitar.',
+    inicial: 'A',
+  },
+  {
+    nome: 'Roberto Salgado',
+    cargo: 'Cliente de reforma',
+    texto: 'Fizemos uma grande reforma com a Hammer e o acompanhamento de obra foi impecável. Tivemos segurança em cada etapa e o resultado ficou acima do esperado.',
+    inicial: 'R',
+  },
+  {
+    nome: 'Juliana Menezes',
+    cargo: 'Proprietária de apartamento',
+    texto: 'O projeto de fachada valorizou muito o meu imóvel. A Hammer soube unir modernidade e charme de forma perfeita para o contexto de Torres.',
+    inicial: 'J',
+  },
+  {
+    nome: 'Marcos Vieira',
+    cargo: 'Dono de pousada',
+    texto: 'Contratei para o paisagismo da pousada e foi a melhor decisão. Os hóspedes sempre elogiam os jardins e as áreas externas. Parceria que recomendo a todos.',
+    inicial: 'M',
+  },
+];
+---
+<section id="depoimentos" class="py-24 bg-primary overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-14">
+      <p class="text-secondary font-semibold text-sm tracking-widest uppercase mb-3" data-aos="fade-up">Depoimentos</p>
+      <h2 class="font-serif text-4xl md:text-5xl font-bold text-white" data-aos="fade-up" data-aos-delay="80">
+        O que nossos clientes dizem
+      </h2>
+    </div>
+
+    <div class="relative">
+      <!-- Carousel outer -->
+      <div id="carousel-outer" class="overflow-hidden">
+        <div id="carousel-track" class="flex" style="transition: transform 600ms cubic-bezier(0.4,0,0.2,1);">
+          {[...depoimentos, ...depoimentos.slice(0, 3)].map((d) => (
+            <div class="carousel-card flex-shrink-0 px-3">
+              <div class="bg-white/10 backdrop-blur rounded-2xl p-8 h-full border border-white/10">
+                <svg class="w-8 h-8 text-secondary mb-4 opacity-80" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                </svg>
+                <p class="text-white/80 text-base leading-relaxed mb-6 italic">"{d.texto}"</p>
+                <div class="flex items-center gap-3 mt-auto">
+                  <div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center font-bold text-primary">
+                    {d.inicial}
+                  </div>
+                  <div>
+                    <p class="text-white font-semibold text-sm">{d.nome}</p>
+                    <p class="text-white/50 text-xs">{d.cargo}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Dots -->
+      <div id="dots" class="flex justify-center gap-2 mt-10">
+        {depoimentos.map((_, i) => (
+          <button
+            class="dot w-2.5 h-2.5 rounded-full bg-white/30 transition-all"
+            data-index={i}
+            aria-label={`Depoimento ${i + 1}`}
+          />
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ total: depoimentos.length }}>
+  const outer = document.getElementById('carousel-outer');
+  const track = document.getElementById('carousel-track');
+  const dots = document.querySelectorAll('.dot');
+  const cards = document.querySelectorAll('.carousel-card');
+  let current = 0;
+  let cardWidth = 0;
+  let interval;
+
+  function perPage() {
+    return window.innerWidth >= 1024 ? 3 : 1;
+  }
+
+  function setup() {
+    cardWidth = outer.offsetWidth / perPage();
+    cards.forEach(c => { c.style.width = cardWidth + 'px'; });
+    goTo(current, false);
+  }
+
+  function updateDots() {
+    dots.forEach((d, i) => {
+      d.style.backgroundColor = i === current % total ? 'var(--color-secondary)' : '';
+      d.style.width = i === current % total ? '24px' : '';
+    });
+  }
+
+  function goTo(index, animate = true) {
+    if (!animate) {
+      track.style.transition = 'none';
+    } else {
+      track.style.transition = 'transform 600ms cubic-bezier(0.4,0,0.2,1)';
+    }
+    track.style.transform = `translateX(-${index * cardWidth}px)`;
+    current = index;
+    updateDots();
+  }
+
+  function next() {
+    const nextIndex = current + 1;
+    goTo(nextIndex);
+    if (nextIndex >= total) {
+      setTimeout(() => {
+        goTo(0, false);
+      }, 650);
+    }
+  }
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      clearInterval(interval);
+      goTo(parseInt(dot.dataset.index));
+      startInterval();
+    });
+  });
+
+  function startInterval() {
+    interval = setInterval(next, 10000);
+  }
+
+  window.addEventListener('load', () => { setup(); updateDots(); startInterval(); });
+  window.addEventListener('resize', setup);
+</script>

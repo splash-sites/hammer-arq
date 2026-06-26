@@ -1,0 +1,83 @@
+---
+const servicos = [
+  {
+    titulo: 'Projetos Residenciais',
+    descricao: 'Casas e apartamentos projetados com funcionalidade e estética, respeitando o estilo e as necessidades de cada família.',
+    img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80',
+  },
+  {
+    titulo: 'Projetos Comerciais',
+    descricao: 'Espaços comerciais que comunicam a identidade da sua marca e proporcionam a melhor experiência ao cliente.',
+    img: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=600&q=80',
+  },
+  {
+    titulo: 'Arquitetura de Interiores',
+    descricao: 'Design de interiores integrado ao projeto arquitetônico para ambientes harmoniosos e funcionais.',
+    img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80',
+  },
+  {
+    titulo: 'Consultoria de Obras',
+    descricao: 'Acompanhamento técnico durante a execução para garantir fidelidade ao projeto e qualidade na entrega.',
+    img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80',
+  },
+  {
+    titulo: 'Paisagismo e Áreas Externas',
+    descricao: 'Jardins, terraços e áreas de lazer projetados para integrar natureza e arquitetura com sofisticação.',
+    img: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=600&q=80',
+  },
+  {
+    titulo: 'Regularização de Imóveis',
+    descricao: 'Levantamento e regularização documental de imóveis junto à prefeitura e cartório, com total suporte técnico.',
+    img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80',
+  },
+  {
+    titulo: 'Reformas e Ampliações',
+    descricao: 'Projetos de reforma que valorizam o imóvel existente, adequando-o às novas necessidades sem perder identidade.',
+    img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80',
+  },
+  {
+    titulo: 'Projetos de Fachada',
+    descricao: 'Fachadas modernas e funcionais que valorizam o imóvel e destacam sua presença no contexto urbano.',
+    img: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=600&q=80',
+  },
+];
+---
+<section id="servicos" class="py-24 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <p class="text-secondary font-semibold text-sm tracking-widest uppercase mb-3" data-aos="fade-up">O que fazemos</p>
+      <h2 class="font-serif text-4xl md:text-5xl font-bold text-primary" data-aos="fade-up" data-aos-delay="80">
+        Nossos serviços
+      </h2>
+      <p class="text-gray-500 mt-4 max-w-xl mx-auto" data-aos="fade-up" data-aos-delay="160">
+        Da concepção à entrega, cuidamos de cada detalhe do seu projeto com excelência técnica e sensibilidade criativa.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {servicos.map((s, i) => (
+        <div
+          class="group bg-white rounded-2xl shadow hover:-translate-y-1 hover:shadow-xl transition-all overflow-hidden"
+          data-aos="fade-up"
+          data-aos-delay={i * 80}
+        >
+          <div class="overflow-hidden h-40">
+            <img
+              src={s.img}
+              alt={s.titulo}
+              loading="lazy"
+              width="600"
+              height="160"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <div class="p-5">
+            <div class="w-8 h-0.5 bg-secondary mb-3"></div>
+            <h3 class="font-serif font-bold text-primary text-lg mb-2">{s.titulo}</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">{s.descricao}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

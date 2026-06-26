@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hammerarquitetura.com.br/sitemap.xml

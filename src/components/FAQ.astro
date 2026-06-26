@@ -1,0 +1,64 @@
+---
+const faqs = [
+  {
+    pergunta: 'Quais tipos de projetos a Hammer Arquitetura desenvolve?',
+    resposta: 'Desenvolvemos projetos residenciais, comerciais, de interiores, paisagismo, reformas, ampliações e regularização de imóveis. Atendemos clientes em Torres e toda a região do litoral gaúcho.',
+  },
+  {
+    pergunta: 'Quanto tempo leva para desenvolver um projeto arquitetônico?',
+    resposta: 'O prazo varia conforme a complexidade. Projetos residenciais de médio porte costumam levar de 30 a 60 dias. Projetos comerciais maiores podem levar de 60 a 90 dias. Definimos o cronograma no briefing inicial.',
+  },
+  {
+    pergunta: 'O que é tecnologia BIM e como ela beneficia meu projeto?',
+    resposta: 'BIM (Building Information Modeling) é uma metodologia que cria um modelo 3D completo do projeto, com todas as informações técnicas integradas. Isso permite visualização realista antes da obra, redução de erros e mais previsibilidade de custos.',
+  },
+  {
+    pergunta: 'A Hammer Arquitetura acompanha a execução da obra?',
+    resposta: 'Sim! Oferecemos consultoria de obras com visitas periódicas para garantir que a execução esteja fiel ao projeto. Isso evita retrabalhos e assegura a qualidade final do resultado.',
+  },
+  {
+    pergunta: 'É possível fazer um projeto de reforma ou ampliação de imóvel existente?',
+    resposta: 'Com certeza. Trabalhamos com reformas e ampliações, realizando o levantamento do imóvel existente, propondo intervenções que valorizem o espaço e adequem às novas necessidades do cliente.',
+  },
+  {
+    pergunta: 'Como solicitar um orçamento?',
+    resposta: 'Basta entrar em contato pelo WhatsApp ou e-mail. Agendamos uma conversa inicial para entender o seu projeto, e em seguida elaboramos uma proposta personalizada sem compromisso.',
+  },
+];
+---
+<section id="faq" class="py-24 bg-white">
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="text-center mb-14">
+      <p class="text-secondary font-semibold text-sm tracking-widest uppercase mb-3" data-aos="fade-up">Dúvidas frequentes</p>
+      <h2 class="font-serif text-4xl md:text-5xl font-bold text-primary" data-aos="fade-up" data-aos-delay="80">
+        Perguntas frequentes
+      </h2>
+    </div>
+
+    <div class="space-y-4">
+      {faqs.map((faq, i) => (
+        <details
+          class="group border border-gray-200 rounded-xl overflow-hidden"
+          data-aos="fade-up"
+          data-aos-delay={i * 80}
+        >
+          <summary class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer text-primary font-semibold list-none select-none hover:bg-gray-50 transition-colors">
+            {faq.pergunta}
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-5 h-5 flex-shrink-0 text-secondary group-open:rotate-180 transition-transform duration-300"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <div class="px-6 pb-6 pt-2 text-gray-600 leading-relaxed">
+            {faq.resposta}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
